@@ -40,7 +40,7 @@ function Signup() {
 
   return (
     <div className="form_container w-full bg-black flex items-center justify-center h-screen text-white">
-      <div className=" w-[50%] h-[100%] pt-[10%] text-center flex flex-col gap-10">
+      <div className=" w-[70%] lg:w-[50%] h-[100%] pt-[10%] text-center flex flex-col gap-10">
         <h2>Signup Account</h2>
         <form onSubmit={handleSubmit}>
           <div className="flex flex-col gap-10">
@@ -85,14 +85,14 @@ function Signup() {
             </div>
             <div className=" display flex justify-center">
               <button
-                className="bg-blue-700 h-14 w-[25%] text-white !rounded-md"
+                className="bg-blue-700 h-14 px-5 text-white !rounded-md"
                 type="submit"
               >
                 Submit
               </button>
             </div>
             <span>
-              already have have an account? <Link to={"/login"}>Login</Link>
+              already have have an account? <Link className="" to={"/login"}>Login</Link>
             </span>
           </div>
         </form>
