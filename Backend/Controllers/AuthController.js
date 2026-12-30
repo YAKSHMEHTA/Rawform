@@ -26,19 +26,19 @@ export const Login = async(req,res) =>{
 
     const {email,password} = req.body
     if(!email || !password){
-        res.send("email and password both required");
+        return res.status(400).json({ msg: "Email and password are required" });
     }
 
     const isUser = await Usermodel.findOne({email});
 
     if(!isUser){
-        return res.send("No user foun with this email");
+        return res.status(401).json({ msg: "Invalid email or password" });
     }
     console.log(isUser);
     const match = await bcrypt.compare(password,isUser.password);
 
     if(!match){
-        res.send("wrong password");
+        return res.status(401).json({ msg: "Invalid email or password" });
     }
 
     const accessToken = createAccessToken(isUser.id);
@@ -57,5 +57,5 @@ export const Login = async(req,res) =>{
         sameSite:"none",
     })
     await isUser.save();
-    return res.send("logged in");
+    return res.status(200).json({ msg: "logged in" });
 }
