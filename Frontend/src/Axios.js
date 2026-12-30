@@ -1,7 +1,8 @@
 import axios from "axios";
+import { url } from "../Url.js";
 
 const api = axios.create({
-    baseURL: "https://rawform.onrender.com",
+    baseURL: url,
     withCredentials: true,
 })
 
@@ -18,7 +19,7 @@ api.interceptors.response.use(
 
       try {
         await axios.post(
-          "https://rawform.onrender.com/refresh",
+          `${url}/refresh`,
           {},
           { withCredentials: true }
         );

@@ -1,11 +1,12 @@
 import axios from "axios";
+import { url } from "../Url.js";
 
 function Razorpay() {
   const handlePayment = async () => {
     try {
       // Create order on backend
       const { data: order } = await axios.post(
-        "https://rawform.onrender.com/v1/order"
+        `${url}/v1/order`
       );
     
       const options = {
@@ -28,7 +29,7 @@ function Razorpay() {
           */
 
           // Send these to backend for signature verification
-          await axios.post("https://rawform.onrender.com/v1/verify", response);
+          await axios.post(`${url}/v1/verify`, response);
         },
 
         prefill: {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { url } from "../Url.js";
 
 function Signup() {
   const [inputVal, setInputVal] = useState({
@@ -21,13 +22,13 @@ function Signup() {
     console.log(inputVal);
     try {
       const res = await axios.post(
-        "https://rawform.onrender.com/auth/signup",
+        `${url}/auth/signup`,
         { ...inputVal },
         { withCredentials: true },
       );
       if (res.status === 200) {
         const res = await axios.post(
-          "https://rawform.onrender.com/auth/login",
+          `${url}/auth/login`,
           { ...inputVal },
           { withCredentials: true },
         )

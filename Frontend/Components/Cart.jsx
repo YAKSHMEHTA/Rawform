@@ -4,6 +4,7 @@ import "../src/App.css";
 import { useState } from "react";
 import Card from "./Card.jsx";
 import api from "../src/Axios.js";
+import { url } from "../Url.js";
 
 function Cart() {
   const [cart, setCart] = useState([]);
@@ -21,7 +22,7 @@ function Cart() {
       
       console.log("clicked");
       const { data } = await axios.post(
-        "https://rawform.onrender.com/v1/order",
+        `${url}/v1/order`,
         { cost },
         { withCredentials: true },
       );
@@ -51,7 +52,7 @@ function Cart() {
 
 
           const { data } = await axios.post(
-            "https://rawform.onrender.com/v1/verify",
+            `${url}/v1/verify`,
             {
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
@@ -81,7 +82,7 @@ function Cart() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const { data } = await api.get("https://rawform.onrender.com/cart", {
+      const { data } = await api.get(`${url}/cart`, {
         withCredentials: true,
       });
 
@@ -106,7 +107,7 @@ function Cart() {
     console.log("pid", pid);
     console.log("idx", idx);
     const data = await api.post(
-      "https://rawform.onrender.com/inc",
+      `${url}/inc`,
       { id: pid, idx: idx, bool: bool, remove: remove },
       { withCredentials: true },
     );
