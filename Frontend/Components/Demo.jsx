@@ -19,7 +19,6 @@ function Demo() {
     "/himage51.webp",
   ];
 
-  // Custom cursor — desktop only
   useEffect(() => {
     const area = sliderRef.current;
     const Cimg = cRef.current;
@@ -45,14 +44,12 @@ function Demo() {
     };
   }, [width]);
 
-  // Resize handler
   useEffect(() => {
     const onResize = () => setWidth(window.innerWidth / 2);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // GSAP slide animation
   useEffect(() => {
     const slider = sliderContainerRef.current;
     if (slider && slider.children.length > 1) {
@@ -66,7 +63,6 @@ function Demo() {
     }
   }, [currentIndex]);
 
-  // Touch swipe — mobile only, vertical scroll untouched
   useEffect(() => {
     const area = sliderRef.current;
     let touchStartX = 0;
@@ -81,7 +77,6 @@ function Demo() {
       const deltaX = touchStartX - e.changedTouches[0].clientX;
       const deltaY = Math.abs(touchStartY - e.changedTouches[0].clientY);
 
-      // Ignore vertical swipes — let browser handle scroll
       if (Math.abs(deltaX) < 30 || deltaY > Math.abs(deltaX)) return;
 
       if (deltaX > 0) {
@@ -100,7 +95,6 @@ function Demo() {
     };
   }, [images.length]);
 
-  // Desktop click navigation
   const handleAreaClick = (e) => {
     const isLeft = e.clientX < width;
     if (isLeft) {
@@ -140,13 +134,13 @@ function Demo() {
             className="slider-2 absolute z-10 py-2 gap-75 w-max flex cursor-none pl-[10vw]"
           >
             {images.map((src, index) => (
-                <img
-                  key={index}
-                  src={src}
-                  alt={`slide-${index}`}
-                  className="cursor-none demo-image"
-                  style={{ flexShrink: 0 }}
-                />
+              <img
+                key={index}
+                src={src}
+                alt={`slide-${index}`}
+                className="cursor-none demo-image"
+                style={{ flexShrink: 0 }}
+              />
             ))}
           </div>
         </div>

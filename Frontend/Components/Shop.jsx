@@ -6,6 +6,7 @@ import gsap from "gsap";
 import Btn from "./Btn";
 import axios from "axios";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { url } from "../Url.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +20,7 @@ function Shop() {
   useEffect(() => {
     const fetchData = async () => {
       const { data } = await axios.get(
-        `https://rawform.onrender.com/shop?drop=${drop}`,
+        `${url}/shop?drop=${drop}`,
       );
       setProducts(data);
     };

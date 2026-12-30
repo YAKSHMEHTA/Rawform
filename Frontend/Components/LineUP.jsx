@@ -3,6 +3,7 @@ import gsap from "gsap";
 import axios from "axios";
 import Card from "./Card";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { url } from "../Url.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,7 +51,7 @@ function LineUP() {
   useEffect(() => {
     const getData = async () => {
       const { data } = await axios.get(
-        "https://rawform.onrender.com/shop?drop=2",
+        `${url}/shop?drop=2`,
       );
       setDetail(data[0]);
 

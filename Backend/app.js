@@ -351,7 +351,7 @@ app.post("/v1/order", AuthMiddleware, async (req, res) => {
 mongoose
   .connect(process.env.URI)
   .then(() => {
-    app.listen("8080", () => {
+    app.listen(8080, () => {
       console.log("DataBase is connected");
       console.log("server is runnin on port 8080");
     });

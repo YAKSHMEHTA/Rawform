@@ -4,6 +4,7 @@ import Btn from "./Btn";
 import Lenis from "@studio-freight/lenis";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
+import { url } from "../Url.js";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -39,7 +40,7 @@ function Detail() {
       setLoading(true);
 
       const { data } = await axios.get(
-        `https://rawform.onrender.com/shop/detail?slug=${slug}`
+        `${url}/shop/detail?slug=${slug}`
       );
 
       setDetail(data[0]);
@@ -169,7 +170,7 @@ function Detail() {
   const handelAdd = async (e) => {
     e.preventDefault();
     const res = await axios.post(
-      "https://rawform.onrender.com/addtocart",
+      `${url}/addtocart`,
       { slugg: slug, qty: qty, size: size },
       { withCredentials: true },
     );

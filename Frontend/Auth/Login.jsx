@@ -1,22 +1,24 @@
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import {url} from "../Url.js";
 
 function Login() {
   const [inputVal,setInputVal] = useState({
     email:"",
     password:""
   })
+  console.log('Url:', url);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const res = await axios.post("https://rawform.onrender.com/auth/login",
+    const res = await axios.post(`${url}/auth/login`,
         {...inputVal},
         { withCredentials: true }
     );
     console.log("wasd",res);
     if(res.status == 200){
-      window.location.href = "/"; 
+  //    window.location.href = "/"; 
 
       
     }
@@ -42,7 +44,7 @@ function Login() {
               </label>
               <input
                 className="h-10 border-2 border-gray-300 rounded-md w-full text-white px-2"
-                type="email"
+                type=""
                 name="email"
                 value={inputVal.email}
                 placeholder="Enter your email"
